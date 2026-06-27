@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eternal Heart | 3D Interactive Reveal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Elegant Loading Screen -->
+    <div id="loader">
+      <div class="loader-content">
+        <div class="heart-pulse">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h2>Preparing the Heart...</h2>
+        <div class="loading-bar">
+          <div class="loading-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+      <!-- Top Header -->
+      <header class="header animate-fade-in">
+        <div class="logo">
+          <i class="fa-solid fa-heart-pulse logo-icon"></i>
+          <span>ETERNAL HEART</span>
+        </div>
+        <div class="sub-logo">A 3D INTERACTIVE REVEAL</div>
+      </header>
+
+      <!-- Bottom Controls -->
+      <div class="controls-container animate-slide-up">
+        <p class="instruction">Click the 3D heart or use the button below to cut it open</p>
+        
+        <div class="button-group">
+          <!-- Primary Action Button -->
+          <button id="scissor-btn" class="glass-btn primary-btn">
+            <span class="btn-icon"><i class="fa-solid fa-scissors"></i></span>
+            <span class="btn-text">Slice Heart</span>
+          </button>
+          
+          <!-- Secondary Auto-rotation Button -->
+          <button id="rotate-btn" class="glass-btn secondary-btn" title="Toggle Auto-Rotation">
+            <i class="fa-solid fa-arrows-spin"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corner Details (Aesthetic) -->
+      <footer class="footer animate-fade-in">
+        <span>© 2026 ETERNAL REVEAL</span>
+        <span>DRAG TO ROTATE • SCROLL TO ZOOM</span>
+      </footer>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

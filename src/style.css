@@ -1,0 +1,403 @@
+/* ==========================================================================
+   Eternal Heart Design System & Styling
+   ========================================================================== */
+
+:root {
+  /* Harmonious Color Palette */
+  --bg-gradient: radial-gradient(circle at center, #23081e 0%, #0c020b 70%, #030003 100%);
+  --accent-ruby: #ff2a4b;
+  --accent-ruby-glow: rgba(255, 42, 75, 0.45);
+  --accent-gold: #ffd700;
+  --accent-gold-glow: rgba(255, 215, 0, 0.35);
+  
+  /* Glassmorphism Styles */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-focus: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  color-scheme: dark;
+}
+
+/* Reset & Core Page Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  background-color: #030003;
+  color: #ffffff;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* 3D Canvas Container */
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Loader Screen */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #060105;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), visibility 1s;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 320px;
+}
+
+.heart-pulse {
+  font-size: 4rem;
+  color: var(--accent-ruby);
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 0 20px var(--accent-ruby-glow));
+  animation: pulse 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1.000);
+}
+
+.loader-content h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-ruby), var(--accent-gold));
+  box-shadow: 0 0 8px var(--accent-ruby-glow);
+  transition: width 0.4s ease;
+}
+
+/* Glassmorphic UI Overlay */
+.ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass through to Three.js canvas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+}
+
+/* Allow mouse interactions on specific UI elements */
+.header, .controls-container, .footer {
+  pointer-events: auto;
+}
+
+/* Header Styling */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  user-select: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo-icon {
+  color: var(--accent-ruby);
+  filter: drop-shadow(0 0 6px var(--accent-ruby-glow));
+}
+
+.sub-logo {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.4rem;
+  margin-left: 2.2rem;
+}
+
+/* Controls Panel */
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.instruction {
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Glassmorphism Buttons */
+.glass-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  font-family: var(--font-sans);
+}
+
+/* Primary Slice Button */
+.primary-btn {
+  padding: 1rem 2.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  gap: 0.8rem;
+  min-width: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.primary-btn:hover::before {
+  left: 100%;
+}
+
+.primary-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 42, 75, 0.4);
+  box-shadow: 0 0 25px rgba(255, 42, 75, 0.25), var(--glass-shadow);
+  transform: translateY(-2px);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+.primary-btn.active {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.25), var(--glass-shadow);
+}
+
+.btn-icon i {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.primary-btn:hover .btn-icon i {
+  transform: rotate(-15deg) scale(1.15);
+}
+
+/* Secondary Button (Auto-rotation toggle) */
+.secondary-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+.secondary-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-focus);
+  transform: translateY(-2px) rotate(15deg);
+}
+
+.secondary-btn.active {
+  color: var(--accent-gold);
+  border-color: rgba(255, 215, 0, 0.3);
+  box-shadow: 0 0 15px var(--accent-gold-glow);
+}
+
+.secondary-btn.active i {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Footer Details */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+}
+
+/* Custom Keyframe Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px var(--accent-ruby-glow));
+  }
+  14% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 25px var(--accent-ruby-glow));
+  }
+  28% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px var(--accent-ruby-glow));
+  }
+  42% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 25px var(--accent-ruby-glow));
+  }
+  70% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px var(--accent-ruby-glow));
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Fade-in & Slide animations */
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: 0.5s;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .ui-overlay {
+    padding: 1.5rem;
+  }
+  
+  .logo {
+    font-size: 1.1rem;
+  }
+  
+  .sub-logo {
+    margin-left: 2rem;
+    font-size: 0.6rem;
+  }
+  
+  .instruction {
+    font-size: 0.8rem;
+  }
+  
+  .primary-btn {
+    padding: 0.8rem 1.8rem;
+    font-size: 0.85rem;
+    min-width: 170px;
+  }
+  
+  .secondary-btn {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 0.95rem;
+  }
+  
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+  }
+}
+
+/* Ensure images render straight (override accidental rotations) */
+img {
+  transform: none !important;
+  transform-origin: center center !important;
+  image-orientation: from-image;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
